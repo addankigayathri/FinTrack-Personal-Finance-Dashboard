@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FinTrack - Personal Finance Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Chart.js library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <aside>
+        <h1>FinTrack</h1>
+
+        <nav>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#transactions">Transactions</a>
+            <a href="#budgets">Budgets</a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main>
+
+        <header id="dashboard">
+            Welcome to FinTrack
+        </header>
+
+        <p>Personal Finance Dashboard</p>
+
+        <!-- Summary Cards -->
+        <section class="summary-cards">
+
+            <div class="card balance-card">
+                <h3>Total Balance</h3>
+                <p id="balance">₹0</p>
+            </div>
+
+            <div class="card income-card">
+                <h3>Total Income</h3>
+                <p id="income">₹0</p>
+            </div>
+
+            <div class="card expense-card">
+                <h3>Total Expenses</h3>
+                <p id="expenses">₹0</p>
+            </div>
+
+        </section>
+
+        <!-- Add Transaction Form -->
+        <section class="add-transaction">
+
+            <h2>Add New Transaction</h2>
+
+            <form class="transaction-form" id="transaction-form">
+
+                <label for="description">Description</label>
+                <input
+                    type="text"
+                    id="description"
+                    placeholder="Enter description"
+                    required
+                >
+
+                <label for="amount">Amount</label>
+                <input
+                    type="number"
+                    id="amount"
+                    placeholder="Enter amount"
+                    min="0.01"
+                    step="0.01"
+                    required
+                >
+
+                <label for="category">Category</label>
+                <select id="category" required>
+                    <option value="">Select Category</option>
+                    <option value="Food">Food</option>
+                    <option value="Travel">Travel</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Bills">Bills</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="Salary">Salary</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <label for="transaction-type">Transaction Type</label>
+                <select id="transaction-type" required>
+                    <option value="income">Income</option>
+                    <option value="expense">Expense</option>
+                </select>
+
+                <label for="date">Date</label>
+                <input type="date" id="date" required>
+
+                <button type="submit" class="submit-btn">
+                    Add Transaction
+                </button>
+
+            </form>
+        </section>
+
+        <!-- Budget Section -->
+        <section class="budget-section" id="budgets">
+
+            <h2>Monthly Budget</h2>
+
+            <label for="budget-amount">Set Monthly Budget</label>
+
+            <div class="budget-input">
+                <input
+                    type="number"
+                    id="budget-amount"
+                    min="0"
+                    placeholder="Enter budget amount"
+                >
+
+                <button id="save-budget">Save Budget</button>
+            </div>
+
+            <p>Monthly Budget: <span id="budget-total">₹0</span></p>
+            <p>Expenses This Month: <span id="monthly-expenses">₹0</span></p>
+            <p>Remaining Budget: <span id="remaining-budget">₹0</span></p>
+
+            <div class="progress-container">
+                <div id="budget-progress"></div>
+            </div>
+
+            <p id="budget-message"></p>
+
+        </section>
+
+        <!-- Expense Chart -->
+        <section class="chart-section">
+
+            <h2>Expense Category Analysis</h2>
+
+            <div class="chart-container">
+                <canvas id="expense-chart"></canvas>
+            </div>
+
+        </section>
+
+        <!-- Transaction History -->
+        <section class="transactions" id="transactions">
+
+            <h2>Recent Transactions</h2>
+
+            <!-- Search and Filter -->
+            <div class="filters">
+
+                <input
+                    type="text"
+                    id="search"
+                    placeholder="Search transactions..."
+                >
+
+                <select id="filter-type">
+                    <option value="all">All Transactions</option>
+                    <option value="income">Income</option>
+                    <option value="expense">Expenses</option>
+                </select>
+
+            </div>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Description</th>
+                        <th>Category</th>
+                        <th>Type</th>
+                        <th>Amount</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="transaction-list">
+                </tbody>
+
+            </table>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

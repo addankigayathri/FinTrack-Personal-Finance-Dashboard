@@ -1,0 +1,285 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+    color: #1e293b;
+}
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+
+.container aside {
+    width: 240px;
+    background-color: #1e293b;
+    color: white;
+    padding: 20px;
+    flex-shrink: 0;
+}
+
+.container aside h1 {
+    font-size: 26px;
+    margin-bottom: 40px;
+}
+
+.container aside nav {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.container aside nav a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.container aside nav a:hover {
+    background-color: #334155;
+}
+
+/* Main Content */
+
+.container main {
+    flex: 1;
+    min-width: 0;
+    padding: 30px;
+}
+
+.container main header {
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+/* Summary Cards */
+
+.summary-cards {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.card {
+    background-color: white;
+    padding: 20px;
+    border-radius: 12px;
+    flex: 1;
+    min-width: 200px;
+}
+
+.card h3 {
+    margin-top: 0;
+    font-size: 16px;
+}
+
+.card p {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 0;
+}
+
+.balance-card {
+    background-color: #dbeafe;
+}
+
+.income-card {
+    background-color: #dcfce7;
+}
+
+.expense-card {
+    background-color: #fee2e2;
+}
+
+/* Forms and Sections */
+
+.add-transaction,
+.budget-section,
+.chart-section,
+.transactions {
+    background-color: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 30px;
+}
+
+.transaction-form input,
+.transaction-form select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+}
+
+.transaction-form label,
+.budget-section label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.submit-btn,
+.budget-input button {
+    background-color: #2563eb;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.submit-btn:hover,
+.budget-input button:hover {
+    background-color: #1d4ed8;
+}
+
+/* Budget */
+
+.budget-input {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.budget-input input {
+    flex: 1;
+    min-width: 180px;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+}
+
+.progress-container {
+    width: 100%;
+    height: 18px;
+    background-color: #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 15px;
+}
+
+#budget-progress {
+    height: 100%;
+    width: 0;
+    background-color: #2563eb;
+    transition: width 0.3s ease;
+}
+
+/* Chart */
+
+.chart-container {
+    max-width: 450px;
+    margin: 20px auto;
+}
+
+/* Search and Filter */
+
+.filters {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.filters input,
+.filters select {
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+}
+
+/* Transaction Table */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background-color: #f1f5f9;
+    padding: 12px;
+    text-align: left;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+.delete-btn {
+    background-color: #dc2626;
+    color: white;
+    border: none;
+    padding: 7px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.delete-btn:hover {
+    background-color: #b91c1c;
+}
+
+.income-text {
+    color: #15803d;
+    font-weight: bold;
+}
+
+.expense-text {
+    color: #dc2626;
+    font-weight: bold;
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+
+    .container {
+        flex-direction: column;
+    }
+
+    .container aside {
+        width: 100%;
+    }
+
+    .container aside nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .container main {
+        padding: 15px;
+    }
+
+    .filters {
+        flex-direction: column;
+    }
+
+    .filters input,
+    .filters select {
+        width: 100%;
+    }
+
+    .transactions {
+        overflow-x: auto;
+    }
+
+    table {
+        min-width: 650px;
+    }
+}
